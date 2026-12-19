@@ -26,24 +26,6 @@
     </div>
 
     <div class="home-grid">
-    <div class="card mixed-card">
-      <div class="mixed-card-content">
-        <div class="mixed-card-copy">
-          <h2>کوییز جامع</h2>
-          <p class="hint">مشخص کن سؤال‌های کدام بخش‌ها در آزمون باشند</p>
-          <div class="chips mixed-options" id="mixedOptions">
-            <label class="chip"><input type="checkbox" value="ions" checked><span>آزمون یون‌ها</span></label>
-            <label class="chip"><input type="checkbox" value="precip" checked><span>آزمون رسوب‌ها</span></label>
-            <label class="chip"><input type="checkbox" value="molar" checked><span>جرم‌های مولی</span></label>
-            <label class="chip"><input type="checkbox" value="comp" checked><span>ساخت ترکیب</span></label>
-            <label class="chip"><input type="checkbox" value="elements" checked><span>عناصر جدول</span></label>
-            <label class="chip"><input type="checkbox" value="hydro"><span>نام‌گذاری هیدروکربن‌ها</span></label>
-            <label class="chip"><input type="checkbox" value="functional"><span>گروه‌های عاملی</span></label>
-          </div>
-        </div>
-        <button class="btn primary" id="startMixed">شروع کوییز جامع</button>
-      </div>
-    </div>
     <div class="card mobile-accordion-card" data-mobile-accordion>
       <button class="mobile-card-toggle" type="button" aria-expanded="false" aria-controls="mobile-ions-content">
         <span>آزمون یون‌ها</span>
@@ -215,22 +197,42 @@
       </div>
     </div>
 
-    <div class="card mobile-accordion-card chem-mixed-card" data-mobile-accordion>
-      <button class="mobile-card-toggle" type="button" aria-expanded="false" aria-controls="mobile-chem-mixed-content">
-        <span>آزمون جامع شیمی آلی</span>
+
+
+    <div class="card mobile-accordion-card" data-mobile-accordion>
+      <button class="mobile-card-toggle" type="button" aria-expanded="false" aria-controls="mobile-oxidation-content">
+        <span>آزمون اکسایش و کاهش</span>
         <span class="mobile-card-chevron" aria-hidden="true"></span>
       </button>
-      <div class="mobile-card-content" id="mobile-chem-mixed-content">
-        <h2>آزمون جامع شیمی آلی</h2>
-        <p class="hint">ترکیب‌ها را نام‌گذاری کن و همهٔ گروه‌های عاملی آن‌ها را مشخص کن</p>
-        <div class="chips chem-mixed-options" id="chemMixedParts">
-          <label class="chip"><input data-chem-setting id="chemMixedHydro" type="checkbox" value="hydro" checked><span>سؤال‌های هیدروکربن</span></label>
-          <label class="chip"><input data-chem-setting id="chemMixedFunctional" type="checkbox" value="functional" checked><span>سؤال‌های گروه عاملی</span></label>
-          <label class="chip"><input data-chem-setting id="chemMixedIntegrated" type="checkbox" value="integrated" checked><span>سؤال ترکیبی: نام + گروه‌های عاملی</span></label>
+      <div class="mobile-card-content" id="mobile-oxidation-content">
+        <h2>آزمون اکسایش و کاهش</h2>
+        <p class="hint">عدد اکسایش، موازنهٔ واکنش‌ها، نیم‌واکنش‌ها و مقدار الکترون‌های مبادله‌شده</p>
+        <p class="sub">نوع سؤال‌های آزمون اکسایش و کاهش</p>
+        <div class="chips" id="oxidationTypes">
+          <label class="chip"><input data-chem-setting id="oxidationNumbers" type="checkbox" value="oxidationNumbers" checked><span>تعیین عدد اکسایش اتم در ترکیب یا یون</span></label>
+          <label class="chip"><input data-chem-setting id="oxidationRedox" type="checkbox" value="redox" checked><span>موازنهٔ واکنش کامل اکسایش‌کاهش</span></label>
+          <label class="chip"><input data-chem-setting id="oxidationHalf" type="checkbox" value="half" checked><span>موازنهٔ نیم‌واکنش</span></label>
+          <label class="chip"><input data-chem-setting id="oxidationElectrons" type="checkbox" value="electrons" checked><span>محاسبهٔ مول الکترون‌های مبادله‌شده</span></label>
         </div>
-        <button class="btn primary wide" id="startChemMixed">شروع آزمون جامع شیمی آلی</button>
+        <button class="btn primary wide" id="startOxidation">شروع آزمون اکسایش و کاهش</button>
       </div>
     </div>
+
+    <div class="card mobile-accordion-card" data-mobile-accordion>
+      <button class="mobile-card-toggle" type="button" aria-expanded="false" aria-controls="mobile-balancing-content">
+        <span>موازنهٔ واکنش‌ها</span>
+        <span class="mobile-card-chevron" aria-hidden="true"></span>
+      </button>
+      <div class="mobile-card-content" id="mobile-balancing-content">
+        <h2>موازنهٔ واکنش‌ها</h2>
+        <p class="hint">واکنش‌های معمولی همیشه در آزمون هستند؛ می‌توانی موازنهٔ واکنش‌های اکسایش‌کاهش و نیم‌واکنش‌ها را هم اضافه کنی.</p>
+        <div class="chips" id="balancingOptions">
+          <label class="chip"><input data-chem-setting id="balancingIncludeRedox" type="checkbox" value="includeRedox"><span>افزودن موازنهٔ واکنش‌های اکسایش‌کاهش و نیم‌واکنش‌ها</span></label>
+        </div>
+        <button class="btn primary wide" id="startBalancing">شروع موازنهٔ واکنش‌ها</button>
+      </div>
+    </div>
+
     </div>
   </section>
 
