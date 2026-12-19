@@ -6,6 +6,7 @@ import { NM, PREC, COLORS } from "./data/precipitates.js";
 import { createElementPicker } from "./element-picker.js";
 import "./element-picker.css";
 import { buildChemistryBag, makeChemistryQuestion, mountStructureEditor } from "./chemistry.js";
+import { buildRedoxBag, makeRedoxQuestion } from "./redox.js";
 import "./chemistry.css";
 
 const $ = s => document.querySelector(s);
@@ -343,7 +344,7 @@ const elementQ = (e, t) => {
   };
 };
 
-const mkQ = d => d.k === "ion" ? ionQ(d.i, d.d) : d.k === "prec" ? precQ(d.p, d.t) : d.k === "comp" ? compQ(d.ca, d.an, d.d) : d.k === "molar" ? molarQ(d.item, d.t) : d.k === "chem" ? makeChemistryQuestion(d) : elementQ(d.e, d.t);
+const mkQ = d => d.k === "ion" ? ionQ(d.i, d.d) : d.k === "prec" ? precQ(d.p, d.t) : d.k === "comp" ? compQ(d.ca, d.an, d.d) : d.k === "molar" ? molarQ(d.item, d.t) : d.k === "chem" ? makeChemistryQuestion(d) : d.k === "redox" ? makeRedoxQuestion(d) : elementQ(d.e, d.t);
 
 const S = { mode: "quiz", bag: [], last: null, right: 0, total: 0, streak: 0, best: 0, missed: [], cur: null, locked: false, cfg: {}, timerEnabled: true, timerStartedAt: null, elapsedMs: 0, timerInterval: null };
 
@@ -400,32 +401,12 @@ const buildBagFor = (mode, c) => {
       types.forEach(t => a.push({ k: "element", e, t }));
     });
   }
-  if (mode === "hydrocarbon" || mode === "hydroExam" || mode === "functional" || mode === "chemMixed") return buildChemistryBag(mode, c);
+  if (mode === "oxidation" || mode === "balancing") return buildRedoxBag(mode, c);
+  if (mode === "hydrocarbon" || mode === "hydroExam" || mode === "functional") return buildChemistryBag(mode, c);
   return a;
 };
 
-const buildBag = () => {
-  if (S.mode === "mixed") {
-    const c = S.cfg;
-    const a = [];
-    if (c.ions) a.push(...buildBagFor("quiz", { cat: true, an: true, poly: true }));
-    if (c.precip) a.push(...buildBagFor("precip", {}));
-    if (c.molar) a.push(...buildBagFor("molar", { nameToMass: true, formulaToMass: true }));
-    if (c.comp) a.push(...buildBagFor("comp", { g: true, tm: true, nh4: true, mono: true, nm: true, poly: true }));
-    if (c.elements) a.push(...buildBagFor("elements", {
-      manualElements: true,
-      nameFromSymbol: true,
-      numberFromSymbol: true,
-      symbolFromNumber: true,
-      nameAndSymbolFromNumber: true,
-      selectedElements: elementPicker.getSelected()
-    }));
-    if (c.hydro) a.push(...buildChemistryBag("hydrocarbon", c.hydroCfg || {}));
-    if (c.functional) a.push(...buildChemistryBag("functional", c.functionalCfg || {}));
-    return shuffle(a);
-  }
-  return shuffle(buildBagFor(S.mode, S.cfg));
-};
+const buildBag = () => shuffle(buildBagFor(S.mode, S.cfg));
 
 const show = id => $$(".screen").forEach(s => s.classList.toggle("active", s.id === id));
 
@@ -677,14 +658,6 @@ $("#startElements").addEventListener("click", () => {
   start("elements", Object.assign({}, categories, types, { selectedElements }));
 });
 
-$("#startMixed").addEventListener("click", () => {
-  const cfg = readChips("mixedOptions");
-  if (!anyOn(cfg)) { flash($("#mixedOptions")); return; }
-  cfg.hydroCfg = readHydroConfig();
-  cfg.functionalCfg = readFunctionalConfig();
-  start("mixed", cfg);
-});
-
 $("#startHydrocarbon").addEventListener("click", () => {
   const cfg = readHydroConfig();
   if (!anyOn(cfg.types) || (!cfg.alkylOnly && !anyOn(cfg.chains) && !cfg.cyclic) || (!cfg.alkylOnly && cfg.types.structureToName && !anyOn(cfg.models))) {
@@ -702,16 +675,17 @@ $("#startFunctional").addEventListener("click", () => {
   start("functional", cfg);
 });
 
-$("#startChemMixed").addEventListener("click", () => {
-  const parts = readChips("chemMixedParts");
-  if (!anyOn(parts)) { flash($("#chemMixedParts")); return; }
-  const hydroConfig = readHydroConfig();
-  const functionalConfig = readFunctionalConfig();
-  if (parts.hydro && (!anyOn(hydroConfig.types) || (!anyOn(hydroConfig.chains) && !hydroConfig.cyclic) || (hydroConfig.types.structureToName && !anyOn(hydroConfig.models)))) { flash(!anyOn(hydroConfig.types) ? $("#hydroTypes") : !anyOn(hydroConfig.chains) && !hydroConfig.cyclic ? $("#hydroChains") : $("#hydroModels")); return; }
-  if (parts.functional && !anyOn(functionalConfig.types)) { flash($("#functionalTypes")); return; }
-  const cfg = { hydro: parts.hydro ? hydroConfig : null, functional: parts.functional ? functionalConfig : null, hydroConfig, functionalConfig, integrated: !!parts.integrated };
+$("#startOxidation").addEventListener("click", () => {
+  const config = readChips("oxidationTypes");
+  if (!anyOn(config)) { flash($("#oxidationTypes")); return; }
   saveChemSettings();
-  start("chemMixed", cfg);
+  start("oxidation", config);
+});
+
+$("#startBalancing").addEventListener("click", () => {
+  const config = readChips("balancingOptions");
+  saveChemSettings();
+  start("balancing", config);
 });
 
 $("#actBtn").addEventListener("click", act);
