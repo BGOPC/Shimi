@@ -202,17 +202,6 @@ main{
   gap:18px;
   align-items:stretch;
 }
-.home-grid>.mixed-card{
-  grid-column:1 / -1;
-  flex-direction:row;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-.mixed-card-copy{min-width:0}
-.mixed-card-copy h2{margin-bottom:6px}
-.mixed-card-copy .hint{margin:0}
-.home-grid>.mixed-card>.btn{flex:0 0 auto;width:auto;min-width:220px;margin:0}
 .home-grid>.card{
   display:flex;
   flex-direction:column;
@@ -254,8 +243,6 @@ main{
 }
 @media (max-width:760px){
   .home-grid{grid-template-columns:minmax(0,1fr);gap:14px}
-  .home-grid>.mixed-card{grid-column:auto;align-items:stretch;flex-direction:column;gap:12px}
-  .home-grid>.mixed-card>.btn{width:100%;min-width:0}
   .global-settings{align-items:flex-start;flex-direction:column;gap:10px}
   .global-timer-toggle{width:100%;white-space:normal}
 }
@@ -271,23 +258,6 @@ main{
 /* Mobile-only accordion headers. Desktop keeps every quiz card fully expanded. */
 .mobile-card-toggle{display:none}
 .mobile-card-content{display:flex;flex-direction:column;flex:1;min-width:0}
-/* Keep the mixed quiz content stacked on wide screens, with its start button full-width below the options. */
-.home-grid>.mixed-card .mixed-card-content{
-  display:flex;
-  flex:1;
-  min-width:0;
-  width:100%;
-  flex-direction:column;
-  align-items:stretch;
-  justify-content:flex-start;
-  gap:16px;
-}
-.home-grid>.mixed-card .mixed-card-content>.btn{
-  flex:0 0 auto;
-  width:100%;
-  min-width:0;
-  margin-top:auto;
-}
 .home-grid>.card .mobile-card-content>.btn.wide{margin-top:auto;padding-top:12px;padding-bottom:12px}
 
 @media (max-width:760px){
@@ -355,10 +325,6 @@ main{
   .mobile-card-content{display:none;width:100%;padding:0 4px 18px;animation:mobileAccordionReveal .22s ease both}
   .mobile-accordion-card.is-expanded>.mobile-card-content{display:flex}
   .mobile-card-content>h2{display:none}
-  .home-grid>.mixed-card{grid-column:auto;align-items:stretch;flex-direction:column;gap:0}
-  .home-grid>.mixed-card .mixed-card-content{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px}
-  .home-grid>.mixed-card .mixed-card-content>.btn{width:100%;min-width:0;margin:0}
-  .home-grid>.mixed-card .mixed-card-copy .hint{margin:0 0 12px}
   .home-grid>.mobile-accordion-card .chips{margin-bottom:14px}
   .home-grid>.mobile-accordion-card .mobile-card-content>.btn.wide{margin-top:8px}
 }
@@ -369,4 +335,25 @@ main{
 @media (prefers-reduced-motion:reduce){
   .mobile-card-chevron{transition:none}
   .mobile-card-content{animation:none}
+}
+
+
+/* Equation-balancing questions reuse the existing quiz card and field system. */
+.reaction-equation{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:.28em;
+  direction:ltr;
+  font-size:clamp(1.05rem,2.1vw,1.8rem);
+  line-height:1.9;
+  white-space:normal;
+}
+.reaction-species{display:inline-flex;align-items:baseline;gap:.12em;white-space:nowrap}
+.reaction-coeff{display:inline-block;min-width:1.1em;color:var(--acc-fg);font:700 .82em ui-monospace,Consolas,monospace;text-align:center}
+.reaction-plus,.reaction-arrow{display:inline-block;flex:0 0 auto;padding:0 .08em;color:var(--mut);font-size:.9em}
+.reaction-hint{margin:8px 0 0;color:var(--mut);font-size:.82rem;font-weight:500;line-height:1.6}
+@media (max-width:520px){
+  .reaction-equation{font-size:clamp(.95rem,4vw,1.35rem);gap:.18em}
 }

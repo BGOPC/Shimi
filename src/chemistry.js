@@ -855,56 +855,16 @@ function buildFunctionalBag(cfg = {}) {
   return questions;
 }
 
-function buildIntegratedBag(config = {}) {
-  const compounds = [];
-  const hydro = config.hydro || {};
-  const hydroTypes = hydro.types || {};
-  const hydroChains = hydro.chains || {};
-  const showHydro = !!hydroTypes.structureToName;
-  const styles = ["skeletal", "structural", "explicit"].filter(style => hydro.models?.[style]);
-  if (showHydro && styles.length) {
-    const maxCarbons = Math.max(1, Math.min(10, Number(hydro.maxCarbons) || 10));
-    const hydroEntries = hydro.alkylOnly
-      ? generatedAlkylNamingMolecules(maxCarbons)
-      : HYDROCARBONS.filter(entry => {
-        if (entry.type === "single" && !hydroChains.single) return false;
-        if (entry.type === "multiple" && !hydroChains.multiple) return false;
-        if ((entry.type === "cyclic" || entry.type === "aromatic") && !hydro.cyclic) return false;
-        return carbonChainLength(parseStructure(entry.smiles)) <= maxCarbons;
-      });
-    hydroEntries.forEach(entry => {
-      const molecule = { ...entry, groups: [] };
-      styles.forEach(style => compounds.push({ molecule, style }));
-    });
-  }
-  FUNCTIONAL_COMPOUNDS.forEach(compound => compounds.push({ molecule: compound, style: "structural" }));
-  const questions = compounds.map(({ molecule, style }) => ({ k: "chem", kind: "integrated", compound: molecule, graph: parseStructure(molecule.smiles), style }));
-  if (hydro.cyclic) {
-    const aromatic = Number(hydro.maxCarbons || 10) >= 6 ? HYDROCARBONS.find(entry => entry.type === "aromatic") : null;
-    if (aromatic) {
-      const distractors = ["C1CCCCC1", "CC=CC", "CC(C)C"].map(smiles => ({ smiles, graph: parseStructure(smiles) }));
-      questions.push({ k: "chem", kind: "aromatic", molecule: aromatic, graph: parseStructure(aromatic.smiles), options: shuffle([{ smiles: aromatic.smiles, name: "بنزن", correct: true }, ...distractors.map((d, i) => ({ smiles: d.smiles, name: ["سیکلوهگزان", "بوت-۲-ان", "۲-متیل‌پروپان"][i], correct: false }))]) });
-    }
-  }
-  return questions;
-}
-
 export function buildChemistryBag(mode, config = {}) {
   if (mode === "hydrocarbon") return buildHydrocarbonBag(config);
   if (mode === "functional") return buildFunctionalBag(config);
   if (mode === "hydroExam") return buildHydrocarbonBag(config);
-  if (mode === "chemMixed") {
-    const result = [];
-    if (config.hydro) result.push(...buildHydrocarbonBag(config.hydro));
-    if (config.functional) result.push(...buildFunctionalBag(config.functional));
-    if (config.integrated) result.push(...buildIntegratedBag({ hydro: config.hydroConfig, functional: config.functionalConfig }));
-    return result;
-  }
+
   return [];
 }
 
 export function makeChemistryQuestion(data) {
-  const moleculeName = data.molecule?.name || data.compound?.name || "";
+  const moleculeName = data.molecule?.name || "";
   if (data.kind === "hydroDraw") return {
     badge: "نام‌گذاری هیدروکربن‌ها",
     prompt: `ساختار مولکول <b>${escapeHtml(moleculeName)}</b> را رسم کن یا با نمادگذاری توضیح‌داده‌شده بنویس`,
@@ -967,25 +927,6 @@ export function makeChemistryQuestion(data) {
       fields: [nameField("name", "نام خانواده")],
       check: values => ({ name: compareNames(values.name, [data.group.family]) }),
       answer: renderMoleculeSvg(data.graph, "structural", "molecule-answer", { hideRLabels: true }) + `<div class="chem-answer-name">${escapeHtml(data.group.family)}</div>`
-    };
-  }
-  if (data.kind === "integrated") {
-    const groups = data.compound.groups || [];
-    const answers = groups.length ? groups.map(id => GROUPS.find(g => g.id === id).group).join("، ") : "ندارد";
-    return {
-      badge: "آزمون جامع شیمی آلی",
-      prompt: `نام این ترکیب و تمام گروه‌های عاملی موجود در آن را مشخص کن${renderMoleculeSvg(data.graph, data.style || "structural", "molecule-question")}`,
-      fields: [nameField(), multiField()],
-      check: values => {
-        const nameResult = compareNames(values.name, [data.compound.name]);
-        const expected = [...groups].sort();
-        const actual = [...(values.groups || [])].sort();
-        const groupResult = expected.length === actual.length && expected.every((value, i) => value === actual[i])
-          ? { ok: true }
-          : { ok: false, msg: "گروه‌های عاملی انتخاب‌شده کامل یا دقیق نیستند" };
-        return { name: nameResult, groups: groupResult };
-      },
-      answer: renderMoleculeSvg(data.graph, data.style || "structural", "molecule-answer") + `<div class="chem-answer-name">${escapeHtml(data.compound.name)} — ${escapeHtml(answers)}</div>`
     };
   }
   return { badge: "شیمی آلی", prompt: "سؤال نامعتبر است", fields: [], check: () => ({}), answer: "" };
