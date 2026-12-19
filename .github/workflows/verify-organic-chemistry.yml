@@ -1,4 +1,4 @@
-name: Verify organic chemistry update
+name: Verify chemistry quizzes
 
 on:
   pull_request:
@@ -19,7 +19,7 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Run chemistry tests
-        run: node --test tests/chemistry.test.mjs
+      - name: Run application tests
+        run: npm test
       - name: Build production site
         run: npm run build
