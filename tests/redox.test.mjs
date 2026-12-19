@@ -21,6 +21,14 @@ test("every curated equation balances atoms and total charge", () => {
   }
 });
 
+test("ion charges stay inside the isolated formula span like the ion quiz", () => {
+  const reaction = REACTION_BANK.redox.find(item => item.id === "chlorate-iodine");
+  const question = makeRedoxQuestion({ type: "redox", item: reaction });
+  assert.ok(question.prompt.includes('<span class="chem">ClO<sub>3</sub><sup>−</sup></span>'));
+  assert.ok(question.prompt.includes('<span class="chem">H<sup>+</sup></span>'));
+  assert.equal(question.prompt.includes('</span><sup>'), false);
+});
+
 test("oxidation questions distinguish averages from individual atoms", () => {
   const thiosulfate = OXIDATION_QUESTIONS.filter(question => question.formula.f === "S2O3");
   assert.deepEqual(thiosulfate.map(question => question.value), [2, 5, -1]);
