@@ -557,7 +557,7 @@ const anyOn = o => Object.values(o).some(Boolean);
 
 const saveCfg = () => {
   try {
-    localStorage.setItem("ionquiz", JSON.stringify($$(".home-grid .card:not(.mixed-card) .chip input").map(i => i.checked)));
+    localStorage.setItem("ionquiz", JSON.stringify($$(".home-grid .card .chip input").map(i => i.checked)));
   } catch (e) {}
 };
 const loadCfg = () => {
