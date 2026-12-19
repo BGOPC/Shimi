@@ -35,8 +35,8 @@ export const REACTION_BANK = {
     r("calcium-phosphate", [species("Ca(OH)2"), species("H3PO4")], [species("Ca3(PO4)2"), species("H2O")], [3, 2, 1, 6])
   ],
   redox: [
-    r("chlorate-iodine", [species("ClO3", -1), species("I2"), species("H2O")], [species("IO3", -1), species("H", 1), species("Cl", -1)], [5, 3, 9, 6, 18, 5], 30),
-    r("permanganate-oxalic", [species("MnO4", -1), species("H2C2O4"), species("H", 1)], [species("Mn", 2), species("CO2"), species("H2O")], [2, 5, 16, 2, 10, 8], 10),
+    r("chlorate-iodine", [species("ClO3", -1), species("I2"), species("H2O")], [species("IO3", -1), species("H", 1), species("Cl", -1)], [5, 3, 3, 6, 6, 5], 30),
+    r("permanganate-oxalic", [species("MnO4", -1), species("H2C2O4"), species("H", 1)], [species("Mn", 2), species("CO2"), species("H2O")], [2, 5, 6, 2, 10, 8], 10),
     r("zinc-copper", [species("Zn"), species("Cu", 2)], [species("Zn", 2), species("Cu")], [1, 1, 1, 1], 2),
     r("iron-cerium", [species("Fe", 2), species("Ce", 4)], [species("Fe", 3), species("Ce", 3)], [1, 1, 1, 1], 1)
   ],
