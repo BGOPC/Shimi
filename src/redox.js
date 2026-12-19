@@ -166,7 +166,7 @@ const formatCharge = charge => {
 };
 const formatSpecies = item => {
   const formula = item.f === "e" ? "e" : item.f.replace(/(\d+)/g, "<sub>$1</sub>");
-  return '<span class="chem">' + formula + "</span>" + formatCharge(item.charge);
+  return '<span class="chem">' + formula + formatCharge(item.charge) + "</span>";
 };
 const sideHtml = (items, coefficients = null, blank = false) => items.map((item, index) => {
   const coefficient = blank ? '<span class="reaction-coeff">□</span>' :
