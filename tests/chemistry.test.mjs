@@ -16,11 +16,11 @@ import {
 
 test("home screen closes before the quiz screen and quiz controls are inside #quiz", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const chemistryCard = html.indexOf('id="mobile-chem-mixed-content"');
+  const lastQuizCard = html.indexOf('id="mobile-balancing-content"');
   const quizStart = html.indexOf('<section id="quiz" class="screen">');
   const summaryStart = html.indexOf('<section id="summary" class="screen">');
-  assert.ok(chemistryCard >= 0);
-  assert.ok(quizStart > chemistryCard);
+  assert.ok(lastQuizCard >= 0);
+  assert.ok(quizStart > lastQuizCard);
   assert.ok(summaryStart > quizStart);
   assert.equal((html.match(/<section id="quiz" class="screen">/g) || []).length, 1);
   const quizMarkup = html.slice(quizStart, summaryStart);
@@ -470,56 +470,6 @@ test("all generated functional questions have accepted canonical answers", () =>
   }
 });
 
-test("integrated exam checks both compound name and full functional group selection", () => {
-  const bag = buildChemistryBag("chemMixed", {
-    integrated: true,
-    hydroConfig: { types: { structureToName: true }, models: { structural: true }, chains: { single: true, multiple: true }, cyclic: true },
-    functionalConfig: { types: { identify: true } }
-  });
-  assert.ok(bag.length > 0);
-  assert.ok(bag.some(item => item.compound?.name === "بنزن"));
-  for (const item of bag) {
-    if (item.kind === "aromatic") {
-      assert.equal(makeChemistryQuestion(item).check({ choice: "correct" }).choice.ok, true);
-      continue;
-    }
-    const question = makeChemistryQuestion(item);
-    const result = question.check({ name: item.compound.name, groups: item.compound.groups || [] });
-    assert.equal(result.name.ok, true, item.compound.smiles);
-    assert.equal(result.groups.ok, true, item.compound.smiles);
-  }
-});
-
-
-test("integrated exam follows independently selected hydrocarbon and functional options", () => {
-  const hydroOnly = buildChemistryBag("chemMixed", {
-    integrated: true,
-    hydroConfig: { types: { structureToName: true }, models: { skeletal: true }, chains: { single: true }, cyclic: false },
-    functionalConfig: { types: {} }
-  });
-  assert.ok(hydroOnly.length > 0);
-  const hydroOnlyCompounds = hydroOnly.filter(item => item.kind === "integrated" && item.compound.type === "single");
-  assert.equal(hydroOnlyCompounds.length, 17);
-  assert.ok(hydroOnlyCompounds.every(item => item.compound.groups.length === 0 && item.style === "skeletal"));
-  assert.equal(hydroOnly.some(item => item.kind === "integrated" && ["multiple", "cyclic", "aromatic"].includes(item.compound.type)), false);
-  assert.equal(hydroOnly.some(item => item.kind === "aromatic"), false);
-  assert.equal(hydroOnly.filter(item => item.kind === "integrated" && item.compound.groups.length > 0).length, 20);
-  const functionalOnly = buildChemistryBag("chemMixed", {
-    integrated: true,
-    hydroConfig: { types: {}, models: {}, chains: {}, cyclic: false },
-    functionalConfig: { types: { identify: true } }
-  });
-  assert.equal(functionalOnly.length, 20);
-  assert.ok(functionalOnly.every(item => item.compound.groups.length > 0));
-  const integratedOnly = buildChemistryBag("chemMixed", { integrated: true, hydroConfig: { types: {}, models: {}, chains: {}, cyclic: false }, functionalConfig: { types: {} } });
-  assert.equal(integratedOnly.length, 20);
-  assert.ok(integratedOnly.some(item => item.compound?.name === "اتانال"));
-  const integratedCyclic = buildChemistryBag("chemMixed", { integrated: true, hydroConfig: { types: { structureToName: true }, models: { structural: true }, chains: { single: true }, cyclic: true }, functionalConfig: { types: {} } });
-  assert.ok(integratedCyclic.some(item => item.kind === "aromatic"));
-  const noHydroModel = buildChemistryBag("chemMixed", { integrated: true, hydroConfig: { types: { structureToName: true }, models: {}, chains: { single: true }, cyclic: false }, functionalConfig: { types: {} } });
-  assert.equal(noHydroModel.some(item => item.kind === "integrated" && item.compound.groups.length === 0), false);
-});
-
 test("functional group detector follows the compound dataset hierarchy", () => {
   const expected = new Map([
     ["CC=O", ["aldehyde"]], ["CCC=O", ["aldehyde"]],
@@ -536,4 +486,12 @@ test("functional group detector follows the compound dataset hierarchy", () => {
   for (const [structure, groups] of expected) {
     assert.deepEqual(detectFunctionalGroups(parseStructure(structure)).sort(), groups.sort(), structure);
   }
+});
+
+
+test("home screen removes both comprehensive quiz sections", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /startMixed|mixedOptions|startChemMixed|chemMixedParts|آزمون جامع شیمی آلی|کوییز جامع/);
+  assert.match(html, /id="startOxidation"/);
+  assert.match(html, /id="startBalancing"/);
 });
