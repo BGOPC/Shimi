@@ -6,6 +6,7 @@ import { NM, PREC, COLORS } from "./data/precipitates.js";
 import { createElementPicker } from "./element-picker.js";
 import "./element-picker.css";
 import { buildChemistryBag, makeChemistryQuestion, mountStructureEditor } from "./chemistry.js";
+import { buildRedoxBag, makeRedoxQuestion } from "./redox.js";
 import "./chemistry.css";
 
 const $ = s => document.querySelector(s);
@@ -343,7 +344,7 @@ const elementQ = (e, t) => {
   };
 };
 
-const mkQ = d => d.k === "ion" ? ionQ(d.i, d.d) : d.k === "prec" ? precQ(d.p, d.t) : d.k === "comp" ? compQ(d.ca, d.an, d.d) : d.k === "molar" ? molarQ(d.item, d.t) : d.k === "chem" ? makeChemistryQuestion(d) : elementQ(d.e, d.t);
+const mkQ = d => d.k === "ion" ? ionQ(d.i, d.d) : d.k === "prec" ? precQ(d.p, d.t) : d.k === "comp" ? compQ(d.ca, d.an, d.d) : d.k === "molar" ? molarQ(d.item, d.t) : d.k === "chem" ? makeChemistryQuestion(d) : d.k === "redox" ? makeRedoxQuestion(d) : elementQ(d.e, d.t);
 
 const S = { mode: "quiz", bag: [], last: null, right: 0, total: 0, streak: 0, best: 0, missed: [], cur: null, locked: false, cfg: {}, timerEnabled: true, timerStartedAt: null, elapsedMs: 0, timerInterval: null };
 
@@ -400,6 +401,7 @@ const buildBagFor = (mode, c) => {
       types.forEach(t => a.push({ k: "element", e, t }));
     });
   }
+  if (mode === "oxidation" || mode === "balancing") a.push(...buildRedoxBag(mode, c));
   if (mode === "hydrocarbon" || mode === "hydroExam" || mode === "functional" || mode === "chemMixed") return buildChemistryBag(mode, c);
   return a;
 };
@@ -712,6 +714,13 @@ $("#startChemMixed").addEventListener("click", () => {
   const cfg = { hydro: parts.hydro ? hydroConfig : null, functional: parts.functional ? functionalConfig : null, hydroConfig, functionalConfig, integrated: !!parts.integrated };
   saveChemSettings();
   start("chemMixed", cfg);
+});
+
+$("#startOxidation").addEventListener("click", () => start("oxidation", {}));
+
+$("#startBalancing").addEventListener("click", () => {
+  const options = readChips("balancingOptions");
+  start("balancing", options);
 });
 
 $("#actBtn").addEventListener("click", act);

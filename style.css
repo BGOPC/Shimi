@@ -370,3 +370,24 @@ main{
   .mobile-card-chevron{transition:none}
   .mobile-card-content{animation:none}
 }
+
+
+/* Equation-balancing questions reuse the existing quiz card and field system. */
+.reaction-equation{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:.28em;
+  direction:ltr;
+  font-size:clamp(1.05rem,2.1vw,1.8rem);
+  line-height:1.9;
+  white-space:normal;
+}
+.reaction-species{display:inline-flex;align-items:baseline;gap:.12em;white-space:nowrap}
+.reaction-coeff{display:inline-block;min-width:1.1em;color:var(--acc-fg);font:700 .82em ui-monospace,Consolas,monospace;text-align:center}
+.reaction-plus,.reaction-arrow{display:inline-block;flex:0 0 auto;padding:0 .08em;color:var(--mut);font-size:.9em}
+.reaction-hint{margin:8px 0 0;color:var(--mut);font-size:.82rem;font-weight:500;line-height:1.6}
+@media (max-width:520px){
+  .reaction-equation{font-size:clamp(.95rem,4vw,1.35rem);gap:.18em}
+}
