@@ -325,7 +325,6 @@ main{
   .mobile-card-content{display:none;width:100%;padding:0 4px 18px;animation:mobileAccordionReveal .22s ease both}
   .mobile-accordion-card.is-expanded>.mobile-card-content{display:flex}
   .mobile-card-content>h2{display:none}
-  .home-grid>.mixed-card .mixed-card-copy .hint{margin:0 0 12px}
   .home-grid>.mobile-accordion-card .chips{margin-bottom:14px}
   .home-grid>.mobile-accordion-card .mobile-card-content>.btn.wide{margin-top:8px}
 }
