@@ -1,5 +1,3 @@
-.chem-mixed-card { grid-column: 1 / -1; }
-.chem-mixed-card .chem-mixed-options { display: flex; flex-wrap: wrap; gap: 10px; }
 .chem-limit-control {
   display: flex;
   align-items: center;
@@ -236,7 +234,6 @@
 .fld.chem-structure-field .fb { margin-top: 7px; }
 
 @media (max-width: 760px) {
-  .chem-mixed-card { grid-column: auto; }
   .chem-limit-control { width: 100%; }
 }
 @media (max-width: 760px) {
